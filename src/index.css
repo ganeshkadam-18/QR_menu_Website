@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --veg: 142 76% 36%;
+    --veg-foreground: 0 0% 100%;
+    --nonveg: 0 84% 60%;
+    --nonveg-foreground: 0 0% 100%;
+    --drink: 199 89% 48%;
+    --drink-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.8) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 14%) 0%, hsl(0 0% 10%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-button: 0 4px 15px hsla(24, 95%, 53%, 0.4);
+    --shadow-glow: 0 0 30px hsla(24, 95%, 53%, 0.3);
+
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .menu-card {
+    @apply bg-card rounded-xl overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .menu-card:hover {
+    @apply scale-[1.02];
+    box-shadow: var(--shadow-glow);
+  }
+
+  .badge-veg {
+    @apply bg-[hsl(var(--veg))] text-[hsl(var(--veg-foreground))] px-2.5 py-0.5 rounded-full text-xs font-medium inline-flex items-center gap-1;
+  }
+
+  .badge-nonveg {
+    @apply bg-[hsl(var(--nonveg))] text-[hsl(var(--nonveg-foreground))] px-2.5 py-0.5 rounded-full text-xs font-medium inline-flex items-center gap-1;
+  }
+
+  .badge-drink {
+    @apply bg-[hsl(var(--drink))] text-[hsl(var(--drink-foreground))] px-2.5 py-0.5 rounded-full text-xs font-medium inline-flex items-center gap-1;
+  }
+
+  .category-pill {
+    @apply px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-border;
+  }
+
+  .category-pill-active {
+    @apply bg-primary text-primary-foreground border-primary;
+    box-shadow: var(--shadow-button);
+  }
+
+  .category-pill-inactive {
+    @apply bg-secondary text-foreground hover:bg-muted;
+  }
+
+  .cart-button {
+    @apply fixed bottom-6 right-6 w-14 h-14 bg-primary text-primary-foreground rounded-full flex items-center justify-center transition-all duration-300 z-50;
+    box-shadow: var(--shadow-button);
+  }
+
+  .cart-button:hover {
+    @apply scale-110;
+    box-shadow: var(--shadow-glow);
+  }
+}
